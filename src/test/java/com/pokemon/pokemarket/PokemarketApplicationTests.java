@@ -1,0 +1,13 @@
+package com.pokemon.pokemarket;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class PokemarketApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
