@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h1>Listado de cartas</h1>
+
+<h2 th:text="${carta.nombre}"></h2>  <!-- Muestra el atributo nombre del objeto guardado con la etiqueta "carta" -->
+<p th:text="${carta.rareza}"></p>
+<p th:text="${carta.idioma}"></p>
+<p th:text="${carta.coleccion}"></p>
+<p th:text="${carta.numeroCarta}"></p>
+
+</body>
+</html>
