@@ -18,14 +18,17 @@ public class CartaPokemon {       //Este es nuestro molde de lo que tiene que ll
 
     /*Constructor para crear una carta Pokémon con los datos básicos
     "Cuando alguien quiera crear una carta Pokémon, me tiene que dar un nombre, un precio, un stock y una rareza." */ 
+    // Después guarda cada dato en el atributo correspondiente del objeto.
 
-
-    public CartaPokemon(String nombre, String rareza, String idioma, String coleccion, String numeroCarta) {
-        this.nombre = nombre;
+    public CartaPokemon(String nombre, String rareza, String idioma, String coleccion, String numeroCarta, List<String> imagenes) {
+        this.nombre = nombre;  //"En el atributo nombre de ESTE objeto que estoy construyendo, guarda el valor del parámetro nombre que acabo de recibir."
         this.rareza = rareza;
         this.idioma = idioma;
         this.coleccion = coleccion;
         this.numeroCarta = numeroCarta;
+        this.imagenes= imagenes;
     }
+
+
 
 }

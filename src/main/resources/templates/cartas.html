@@ -1,14 +1,62 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<body>
 
-<h1>Listado de cartas</h1>
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
 
-<h2 th:text="${carta.nombre}"></h2>  <!-- Muestra el atributo nombre del objeto guardado con la etiqueta "carta" -->
-<p th:text="${carta.rareza}"></p>
-<p th:text="${carta.idioma}"></p>
-<p th:text="${carta.coleccion}"></p>
-<p th:text="${carta.numeroCarta}"></p>
+<body class="bg-gray-100 min-h-screen">  <!-- La altura mínima será la de toda la pantalla -->
+
+    <main class="max-w-6xl mx-auto p-6"> <!-- "max-w-6xl"= el contenido tendrá un ancho máximo //// "mx-auto"= que se centre el bloque en la pagina //// -->
+
+        <h1 class="text-4xl font-bold mb-8 text-center">
+            Listado de cartas
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:grid-cols-2 gap-6">
+
+            <th:block th:each="carta : ${listaDeCartas}">
+
+                <div class="border rounded-lg p-4 shadow-md bg-white">
+
+                    <h2 class="text-xl font-bold text-center mb-3" th:text="${carta.nombre}"></h2>
+
+                        <div class="space-y-1 text-sm text-gray-600">
+                            <p>
+                                <img th:src="${carta.imagenes[0]}" class="w-full h-100 object-contain mb-4"></img> <!-- "object-contain"= que la imagen entre sin recortarse -->
+
+                            </p>
+
+                            <p>
+                                <span class="font-semibold">Rareza:</span>
+                                <span th:text="${carta.rareza}"></span>
+                            </p>
+
+                            <p>
+                                <span class="font-semibold">Idioma:</span>
+                                <span th:text="${carta.idioma}"></span>
+                            </p>
+
+                            <p>
+                                <span class="font-semibold">Colección:</span>
+                                <span th:text="${carta.coleccion}"></span>
+                            </p>
+
+                            <p>
+                                <span class="font-semibold">Número:</span>
+                                <span th:text="${carta.numeroCarta}"></span>
+                            </p>
+
+                        </div>
+
+                </div>
+
+            </th:block>
+
+        </div>
+
+    </main>
 
 </body>
+
 </html>
